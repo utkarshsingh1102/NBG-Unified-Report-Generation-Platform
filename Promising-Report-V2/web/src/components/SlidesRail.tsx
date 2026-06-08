@@ -35,8 +35,8 @@ export function SlidesRail({
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
-      <div className="px-4 py-3 border-b border-neutral-800 flex-none">
-        <h2 className="text-sm font-bold tracking-wider uppercase text-neutral-400">
+      <div className="px-4 py-3 border-b border-neutral-200 flex-none">
+        <h2 className="text-sm font-bold tracking-wider uppercase text-neutral-500">
           Slides ({slides.length})
         </h2>
       </div>
@@ -62,8 +62,8 @@ export function SlidesRail({
               className={`group text-left rounded-lg border ${
                 i === activeIndex
                   ? 'border-amber-400 shadow-[0_0_0_2px_rgba(251,191,36,.35)]'
-                  : 'border-neutral-800 hover:border-neutral-600'
-              } bg-neutral-900 p-2`}
+                  : 'border-neutral-200 hover:border-neutral-300'
+              } bg-neutral-50 p-2`}
             >
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
@@ -78,7 +78,7 @@ export function SlidesRail({
                 </span>
               </div>
               <div
-                className="relative overflow-hidden rounded-md bg-neutral-950"
+                className="relative overflow-hidden rounded-md bg-neutral-100"
                 style={{ width: 1920 * THUMB_SCALE, height: 1080 * THUMB_SCALE }}
               >
                 {isMarket ? (
@@ -110,7 +110,7 @@ export function SlidesRail({
                   />
                 )}
               </div>
-              <div className="mt-1 text-[11px] text-neutral-300 truncate">{label}</div>
+              <div className="mt-1 text-[11px] text-neutral-700 truncate">{label}</div>
             </button>
           );
         })}

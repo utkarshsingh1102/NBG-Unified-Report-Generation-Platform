@@ -1,13 +1,13 @@
 :root {
-  --bg: #0b0d12;
-  --bg-elev: #141821;
-  --bg-card: #171c27;
-  --border: #232a37;
-  --text: #e7ecf3;
-  --text-dim: #8b94a6;
-  --up: #34d399;
-  --down: #f87171;
-  --unknown: #6b7280;
+  --bg: #f7f8fa;
+  --bg-elev: #eef1f5;
+  --bg-card: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-dim: #6b7280;
+  --up: #16a34a;
+  --down: #dc2626;
+  --unknown: #9ca3af;
 }
 
 * {
@@ -91,7 +91,7 @@ body {
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: #344056;
+  border-color: #d1d5db;
   background: var(--bg-elev);
 }
 
@@ -199,7 +199,7 @@ body {
 
 .settings-warn {
   margin: 0;
-  color: #fbbf24;
+  color: #b45309;
   font-size: 13.5px;
 }
 
@@ -268,7 +268,7 @@ body {
 }
 
 .pill-dim {
-  background: #1f2632;
+  background: #f1f3f5;
   color: var(--text-dim);
 }
 .pill-up {

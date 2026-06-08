@@ -28,7 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <style dangerouslySetInnerHTML={{ __html: fontFaceCss }} />
       </head>
-      <body className="h-full overflow-hidden flex flex-col bg-neutral-950 text-neutral-100">{children}</body>
+      <body className="h-full overflow-hidden flex flex-col bg-white text-neutral-900">{children}</body>
     </html>
   );
 }

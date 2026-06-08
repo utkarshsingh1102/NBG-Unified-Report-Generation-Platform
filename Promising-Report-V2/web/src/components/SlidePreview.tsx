@@ -72,10 +72,10 @@ export function SlidePreview({
   return (
     <div
       ref={wrapRef}
-      className="relative flex-1 flex items-center justify-center overflow-hidden bg-neutral-900"
+      className="relative flex-1 flex items-center justify-center overflow-hidden bg-neutral-100"
     >
       <div
-        className="relative overflow-hidden shadow-2xl shadow-black/60"
+        className="relative overflow-hidden shadow-2xl shadow-neutral-300/60"
         style={{ width: 1920 * scale, height: 1080 * scale }}
       >
         {premiumTitle ? (
