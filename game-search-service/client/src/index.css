@@ -15,22 +15,6 @@
   --star: #f59e0b;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0d12;
-    --surface: #14171f;
-    --border: #262b36;
-    --text: #f3f4f6;
-    --muted: #9ca3af;
-    --accent: #60a5fa;
-    --accent-soft: #1e3a8a;
-    --pill-bg: #1e293b;
-    --pill-text: #c7d2fe;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
-    --star: #fbbf24;
-  }
-}
-
 * { box-sizing: border-box; }
 
 html, body, #root {
@@ -123,14 +107,6 @@ body {
   color: #991b1b;
   border-radius: var(--radius-md);
   font-size: 0.95rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  .error-banner {
-    border-color: #7f1d1d;
-    background: #2a1212;
-    color: #fecaca;
-  }
 }
 
 /* Results grid */
@@ -260,12 +236,6 @@ body {
   width: fit-content;
 }
 
-@media (prefers-color-scheme: dark) {
-  .store-badge {
-    color: #bfdbfe;
-  }
-}
-
 /* Screenshots */
 .screenshots {
   display: flex;
@@ -384,18 +354,6 @@ body {
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
-}
-
-@media (prefers-color-scheme: dark) {
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      #1f2430 0%,
-      #2b3142 50%,
-      #1f2430 100%
-    );
-    background-size: 200% 100%;
-  }
 }
 
 @keyframes shimmer {

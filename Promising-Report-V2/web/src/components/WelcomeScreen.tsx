@@ -177,11 +177,11 @@ export function WelcomeScreen() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-950 text-neutral-100">
-      <header className="border-b border-neutral-800 px-8 py-5 flex items-center justify-between">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900">
+      <header className="border-b border-neutral-200 px-8 py-5 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-black tracking-tight">Promising Report Studio</h1>
-          <p className="text-sm text-neutral-400 mt-1">
+          <p className="text-sm text-neutral-500 mt-1">
             Two-game report generator · AppMagic auto-fetch · Asset library
           </p>
         </div>
@@ -198,9 +198,9 @@ export function WelcomeScreen() {
       </header>
 
       {showNewForm ? (
-        <div className="border-b border-neutral-800 bg-neutral-900 px-8 py-5 flex flex-col gap-4">
+        <div className="border-b border-neutral-200 bg-neutral-50 px-8 py-5 flex flex-col gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
+            <p className="text-[11px] uppercase tracking-wider text-neutral-500 mb-2">
               {template ? 'Template' : 'Pick a template'}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
@@ -229,11 +229,11 @@ export function WelcomeScreen() {
           </div>
 
           {template ? (
-            <div className="flex flex-col gap-3 pt-2 border-t border-neutral-800">
+            <div className="flex flex-col gap-3 pt-2 border-t border-neutral-200">
               <label className="flex flex-col gap-1">
-                <span className="text-[11px] uppercase tracking-wider text-neutral-400">
+                <span className="text-[11px] uppercase tracking-wider text-neutral-500">
                   Project name{' '}
-                  <span className="text-neutral-600">(optional — taken from filename if blank)</span>
+                  <span className="text-neutral-500">(optional — taken from filename if blank)</span>
                 </span>
                 <input
                   autoFocus
@@ -241,12 +241,12 @@ export function WelcomeScreen() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="e.g., Weekly Release Digest — April 2026"
-                  className="bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-amber-400"
+                  className="bg-white border border-neutral-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-amber-400"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="text-[11px] uppercase tracking-wider text-neutral-400">
+                <span className="text-[11px] uppercase tracking-wider text-neutral-500">
                   Upload .docx with categorized games
                 </span>
                 <input
@@ -257,20 +257,20 @@ export function WelcomeScreen() {
                     setDocx(f);
                     if (f && !newName.trim()) setNewName(f.name.replace(/\.docx$/i, ''));
                   }}
-                  className="text-sm file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-neutral-800 file:text-neutral-200 file:text-xs file:font-bold file:uppercase file:tracking-wider hover:file:bg-neutral-700"
+                  className="text-sm file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-neutral-100 file:text-neutral-700 file:text-xs file:font-bold file:uppercase file:tracking-wider hover:file:bg-neutral-200"
                 />
                 <span className="text-[11px] text-neutral-500 mt-1">
-                  Expected format: <code className="text-neutral-400">CATEGORY 1: NAME</code> headers followed by
-                  <code className="text-neutral-400"> 1) Game title</code> blocks with Publisher / Inspirations /
+                  Expected format: <code className="text-neutral-600">CATEGORY 1: NAME</code> headers followed by
+                  <code className="text-neutral-600"> 1) Game title</code> blocks with Publisher / Inspirations /
                   Description / AppMagic Link / Update History.
                 </span>
               </label>
 
               {!docx ? (
                 <label className="flex flex-col gap-1">
-                  <span className="text-[11px] uppercase tracking-wider text-neutral-400">
+                  <span className="text-[11px] uppercase tracking-wider text-neutral-500">
                     Or paste content{' '}
-                    <span className="text-neutral-600">(same format as the .docx grammar)</span>
+                    <span className="text-neutral-500">(same format as the .docx grammar)</span>
                   </span>
                   <textarea
                     value={pastedContent}
@@ -281,7 +281,7 @@ export function WelcomeScreen() {
                         : 'CATEGORY 1: NAME\n\n1) Game title\nPublisher: ...\nInspirations: A + B + C\nDescription: ...\nAppMagic Link: https://...\nUpdate History:\nVersion 1.0.0 - Jan 06, 2026: note'
                     }
                     rows={6}
-                    className="bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs font-mono text-neutral-100 focus:outline-none focus:border-amber-400 resize-y"
+                    className="bg-white border border-neutral-300 rounded-md px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-amber-400 resize-y"
                   />
                   <span className="text-[11px] text-neutral-500 mt-1">
                     Used when no .docx is attached. Leave blank to skip.
@@ -290,7 +290,7 @@ export function WelcomeScreen() {
               ) : null}
 
               {!docx && !pastedContent.trim() ? (
-                <label className="flex items-center gap-2 text-sm text-neutral-300">
+                <label className="flex items-center gap-2 text-sm text-neutral-700">
                   <input
                     type="checkbox"
                     checked={seedSample}
@@ -313,24 +313,24 @@ export function WelcomeScreen() {
                 <button
                   type="button"
                   onClick={() => setTemplate(null)}
-                  className="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
+                  className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
                 >
                   Change template
                 </button>
               </div>
 
               {review ? (
-                <div className="mt-1 border border-amber-500/40 bg-amber-950/20 rounded-md p-3 flex flex-col gap-2">
-                  <div className="text-[11px] uppercase tracking-wider text-amber-300 font-bold">
+                <div className="mt-1 border border-amber-500/40 bg-amber-50 rounded-md p-3 flex flex-col gap-2">
+                  <div className="text-[11px] uppercase tracking-wider text-amber-700 font-bold">
                     Content reformatted to the required {template} format
                   </div>
-                  <p className="text-xs text-neutral-300">
+                  <p className="text-xs text-neutral-700">
                     Your content wasn’t in the required format
                     {review.reason ? ` (${review.reason})` : ''}. We reformatted it below —
                     review/edit, then continue. Nothing has been created yet.
                   </p>
                   {review.stillInvalid ? (
-                    <p className="text-xs text-red-300">
+                    <p className="text-xs text-red-600">
                       Heads up: the reformatted text still doesn’t fully match the expected
                       structure — you may need to tweak it before it parses cleanly.
                     </p>
@@ -341,7 +341,7 @@ export function WelcomeScreen() {
                       setReview((r) => (r ? { ...r, text: e.target.value } : r))
                     }
                     rows={10}
-                    className="bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs font-mono text-neutral-100 focus:outline-none focus:border-amber-400 resize-y"
+                    className="bg-white border border-neutral-300 rounded-md px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-amber-400 resize-y"
                   />
                   <div className="flex gap-2 flex-wrap">
                     <button
@@ -361,14 +361,14 @@ export function WelcomeScreen() {
                         setReview(null);
                         void doCreate(pastedContent.trim());
                       }}
-                      className="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
+                      className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
                     >
                       Use my original anyway
                     </button>
                     <button
                       type="button"
                       onClick={() => setReview(null)}
-                      className="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
+                      className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
                     >
                       Cancel
                     </button>
@@ -381,14 +381,14 @@ export function WelcomeScreen() {
       ) : null}
 
       {error ? (
-        <div className="px-8 py-3 bg-red-950/60 border-b border-red-900 text-sm text-red-200">{error}</div>
+        <div className="px-8 py-3 bg-red-50 border-b border-red-200 text-sm text-red-700">{error}</div>
       ) : null}
 
       <main className="flex-1 px-8 py-6 overflow-y-auto">
         {projects === null ? (
           <p className="text-sm text-neutral-500">Loading…</p>
         ) : projects.length === 0 ? (
-          <div className="flex flex-col items-center justify-center mt-24 text-center gap-3 text-neutral-500">
+          <div className="flex flex-col items-center justify-center mt-24 text-center gap-3 text-neutral-600">
             <div className="text-5xl">📋</div>
             <p className="text-base">No projects yet.</p>
             <p className="text-sm">
@@ -438,19 +438,19 @@ function TemplateCard({
       onClick={() => onPick(value)}
       className={`text-left border rounded-lg p-3 transition-colors ${
         active
-          ? 'border-amber-400 bg-neutral-950 shadow-[0_0_0_2px_rgba(251,191,36,.35)]'
-          : 'border-neutral-800 bg-neutral-950 hover:border-neutral-600'
+          ? 'border-amber-400 bg-neutral-50 shadow-[0_0_0_2px_rgba(251,191,36,.35)]'
+          : 'border-neutral-200 bg-neutral-50 hover:border-neutral-300'
       }`}
     >
       <div className="flex items-center justify-between gap-2 mb-1">
         <span className="text-sm font-black tracking-tight">{title}</span>
         {badge ? (
-          <span className="text-[9px] font-bold uppercase tracking-wider bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded">
+          <span className="text-[9px] font-bold uppercase tracking-wider bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded">
             {badge}
           </span>
         ) : null}
       </div>
-      <p className="text-[11px] text-neutral-400 leading-snug">{desc}</p>
+      <p className="text-[11px] text-neutral-500 leading-snug">{desc}</p>
     </button>
   );
 }
@@ -458,16 +458,16 @@ function TemplateCard({
 function UnderConstructionModal({ onClose }: { onClose: () => void }) {
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur flex items-center justify-center p-6"
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur flex items-center justify-center p-6"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-neutral-900 border border-neutral-800 rounded-xl p-6 flex flex-col items-center text-center gap-3"
+        className="w-full max-w-md bg-neutral-50 border border-neutral-200 rounded-xl p-6 flex flex-col items-center text-center gap-3"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-4xl">🚧</div>
         <h2 className="text-lg font-black">Under construction</h2>
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-neutral-500">
           The <strong>Overall Market Report</strong>{' '}template isn&apos;t available yet. Check back soon
           — for now pick a <em>Promising</em> or <em>Failure</em> report.
         </p>
@@ -495,10 +495,10 @@ function ProjectCard({
   onDelete: () => void;
 }) {
   return (
-    <div className="group border border-neutral-800 hover:border-amber-400 rounded-lg bg-neutral-900 overflow-hidden transition-colors">
+    <div className="group border border-neutral-200 hover:border-amber-400 rounded-lg bg-neutral-50 overflow-hidden transition-colors">
       <button type="button" onClick={onOpen} className="w-full text-left p-4">
         <h3 className="font-bold text-base leading-tight line-clamp-2">{project.name}</h3>
-        <dl className="mt-3 text-xs text-neutral-400 flex flex-wrap gap-x-4 gap-y-1">
+        <dl className="mt-3 text-xs text-neutral-500 flex flex-wrap gap-x-4 gap-y-1">
           <div>
             <dt className="inline text-neutral-500">Games · </dt>
             <dd className="inline">{project.game_count}</dd>
@@ -512,11 +512,11 @@ function ProjectCard({
           Updated {new Date(project.updated_at).toLocaleString()}
         </p>
       </button>
-      <div className="border-t border-neutral-800 flex">
+      <div className="border-t border-neutral-200 flex">
         <button
           type="button"
           onClick={onOpen}
-          className="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-amber-300 hover:bg-amber-400 hover:text-neutral-950"
+          className="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-amber-600 hover:bg-amber-400 hover:text-neutral-950"
         >
           Open
         </button>
@@ -524,7 +524,7 @@ function ProjectCard({
           type="button"
           onClick={onDelete}
           disabled={busy}
-          className="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-red-400 hover:bg-red-500 hover:text-neutral-950 disabled:opacity-50"
+          className="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-red-600 hover:bg-red-500 hover:text-white disabled:opacity-50"
         >
           {busy ? 'Deleting…' : 'Delete'}
         </button>
@@ -536,23 +536,23 @@ function ProjectCard({
 function ProgressOverlay({ progress }: { progress: Progress }) {
   const pct = progress.totalSlides === 0 ? 0 : Math.round((progress.builtSlides / progress.totalSlides) * 100);
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center p-8">
-      <div className="w-full max-w-xl bg-neutral-900 border border-neutral-800 rounded-xl p-8 flex flex-col gap-4">
-        <h2 className="text-xs font-bold uppercase tracking-widest text-amber-300">
+    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur flex items-center justify-center p-8">
+      <div className="w-full max-w-xl bg-neutral-50 border border-neutral-200 rounded-xl p-8 flex flex-col gap-4">
+        <h2 className="text-xs font-bold uppercase tracking-widest text-amber-600">
           Building your report
         </h2>
         <div className="text-xl font-black leading-tight">
           Category:{' '}
-          <span className="text-amber-300">{progress.currentCategory || '—'}</span>
+          <span className="text-amber-600">{progress.currentCategory || '—'}</span>
         </div>
         <div className="flex flex-col gap-1">
-          <div className="flex justify-between text-xs text-neutral-400">
+          <div className="flex justify-between text-xs text-neutral-500">
             <span>
               Creating slide {progress.builtSlides} of {progress.totalSlides}
             </span>
             <span>{pct}%</span>
           </div>
-          <div className="h-2 bg-neutral-800 rounded-full overflow-hidden">
+          <div className="h-2 bg-neutral-200 rounded-full overflow-hidden">
             <div
               className="h-full bg-amber-400 transition-all duration-300"
               style={{ width: `${pct}%` }}

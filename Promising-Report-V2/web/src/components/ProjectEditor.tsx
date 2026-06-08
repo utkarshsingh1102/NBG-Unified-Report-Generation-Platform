@@ -245,7 +245,7 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
     <div className="flex-1 flex overflow-hidden h-screen">
       {/* Left: Editor */}
       <aside
-        className="bg-neutral-950 border-r border-neutral-800 transition-[width] duration-200 ease-out flex-none overflow-hidden"
+        className="bg-white border-r border-neutral-200 transition-[width] duration-200 ease-out flex-none overflow-hidden"
         style={{ width: leftOpen ? 380 : 0 }}
       >
         <div style={{ width: 380 }} className="h-full">
@@ -273,10 +273,10 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
 
       {/* Center */}
       <main className="flex-1 flex flex-col overflow-hidden min-w-0">
-        <div className="h-12 border-b border-neutral-800 flex items-center px-3 gap-2 bg-neutral-950">
+        <div className="h-12 border-b border-neutral-200 flex items-center px-3 gap-2 bg-white">
           <Link
             href="/"
-            className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-neutral-800 hover:bg-neutral-700"
+            className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-900"
             title="Back to projects"
           >
             ← Projects
@@ -284,18 +284,18 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
           <button
             type="button"
             onClick={() => setLeftOpen((v) => !v)}
-            className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-neutral-800 hover:bg-neutral-700"
+            className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-900"
           >
             {leftOpen ? '⟨ Editor' : 'Editor ⟩'}
           </button>
-          <div className="flex-1 flex items-center justify-center gap-3 text-sm text-neutral-400">
+          <div className="flex-1 flex items-center justify-center gap-3 text-sm text-neutral-500">
             <span className="truncate max-w-[40ch]">
-              <span className="text-neutral-300 font-bold">{name}</span>
-              <span className="mx-2 text-neutral-700">·</span>
+              <span className="text-neutral-700 font-bold">{name}</span>
+              <span className="mx-2 text-neutral-300">·</span>
               Slide {clampedActiveSlide + 1} / {slides.length || 1}
             </span>
             {fetchAllStatus ? (
-              <span className="text-xs text-emerald-300 bg-emerald-950/60 border border-emerald-900 px-2 py-0.5 rounded-md">
+              <span className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
                 {fetchAllStatus}
               </span>
             ) : null}
@@ -311,7 +311,7 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
           <button
             type="button"
             onClick={() => setRightOpen((v) => !v)}
-            className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-neutral-800 hover:bg-neutral-700"
+            className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-900"
           >
             {rightOpen ? 'Slides ⟩' : '⟨ Slides'}
           </button>
@@ -334,7 +334,7 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
 
       {/* Right */}
       <aside
-        className="bg-neutral-950 border-l border-neutral-800 transition-[width] duration-200 ease-out flex-none overflow-hidden"
+        className="bg-white border-l border-neutral-200 transition-[width] duration-200 ease-out flex-none overflow-hidden"
         style={{ width: rightOpen ? 300 : 0 }}
       >
         <div style={{ width: 300 }} className="h-full">
@@ -364,9 +364,9 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
 function SaveBadge({ status }: { status: 'idle' | 'saving' | 'saved' | 'error' }) {
   if (status === 'idle') return null;
   const map = {
-    saving: { cls: 'text-neutral-400 bg-neutral-800', text: 'Saving…' },
-    saved: { cls: 'text-emerald-300 bg-emerald-950/60 border border-emerald-900', text: '✓ Saved' },
-    error: { cls: 'text-red-300 bg-red-950/60 border border-red-900', text: 'Save failed' },
+    saving: { cls: 'text-neutral-600 bg-neutral-100', text: 'Saving…' },
+    saved: { cls: 'text-emerald-700 bg-emerald-50 border border-emerald-200', text: '✓ Saved' },
+    error: { cls: 'text-red-700 bg-red-50 border border-red-200', text: 'Save failed' },
   } as const;
   const m = map[status];
   return <span className={`text-xs px-2 py-0.5 rounded-md ${m.cls}`}>{m.text}</span>;

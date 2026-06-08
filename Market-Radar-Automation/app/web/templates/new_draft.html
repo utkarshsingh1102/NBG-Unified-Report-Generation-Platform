@@ -19,7 +19,7 @@
         Upload JSON brief
         <input type="file" accept=".json,application/json" @change="loadJsonFile($event)" />
       </label>
-      <span x-show="jsonLoaded" style="color:#1a7a3c;font-weight:700">✓ Loaded</span>
+      <span x-show="jsonLoaded" style="color:#15803d;font-weight:700">✓ Loaded</span>
     </div>
 
     <div class="sidebar-inner">
@@ -49,7 +49,7 @@
         <div class="sb-section">
           <div class="sb-section-header" @click="sections.mainGame = !sections.mainGame">
             <span class="sb-section-title">🎮 Main Game</span>
-            <span x-text="sections.mainGame ? '▲' : '▼'" style="font-size:10px;color:#aaa"></span>
+            <span x-text="sections.mainGame ? '▲' : '▼'" style="font-size:10px;color:#9ca3af"></span>
           </div>
           <div x-show="sections.mainGame" class="sb-section-body">
 
@@ -74,7 +74,7 @@
                    @drop.prevent="draggingOver=null; handleFileDrop($event,'screenshot')">
                 <input type="file" accept="image/*" x-ref="ssFile" @change="handleFileSelect($event,'screenshot')" />
                 <span x-show="!form.main_game._ssUploadId">📱 Click or drag screenshot</span>
-                <span x-show="form.main_game._ssUploadId" style="color:#1a7a3c;font-weight:600">✓ Screenshot ready</span>
+                <span x-show="form.main_game._ssUploadId" style="color:#15803d;font-weight:600">✓ Screenshot ready</span>
               </div>
             </div>
           </div>
@@ -87,7 +87,7 @@
             <div style="display:flex;align-items:center;gap:6px" @click.stop>
               <button class="btn btn-xs btn-secondary" @click="removeInsp()" :disabled="form.inspirations.length<=2">−</button>
               <button class="btn btn-xs btn-primary" @click="addInsp()" :disabled="form.inspirations.length>=4">+</button>
-              <span x-text="sections.inspirations ? '▲' : '▼'" style="font-size:10px;color:#aaa;margin-left:4px" @click="sections.inspirations = !sections.inspirations"></span>
+              <span x-text="sections.inspirations ? '▲' : '▼'" style="font-size:10px;color:#9ca3af;margin-left:4px" @click="sections.inspirations = !sections.inspirations"></span>
             </div>
           </div>
           <div x-show="sections.inspirations" class="sb-section-body">
@@ -113,7 +113,7 @@
                     <input type="text" x-model="insp._query"
                            :placeholder="insp.name ? insp.name + ' ' + (insp.publisher||'') : 'Search query'"
                            style="font-size:12px" />
-                    <p style="font-size:10px;color:#aaa;margin-top:3px">Auto-fetched from iTunes</p>
+                    <p style="font-size:10px;color:#9ca3af;margin-top:3px">Auto-fetched from iTunes</p>
                   </div>
                   <div x-show="insp._iconMode==='upload'" style="display:flex;align-items:center;gap:8px;margin-top:4px">
                     <template x-if="insp._iconPreview">

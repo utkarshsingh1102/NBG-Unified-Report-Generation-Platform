@@ -280,8 +280,8 @@ export function Editor({
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
-      <div className="px-4 py-3 border-b border-neutral-800 flex-none">
-        <h2 className="text-sm font-bold tracking-wider uppercase text-neutral-400">Editor</h2>
+      <div className="px-4 py-3 border-b border-neutral-200 flex-none">
+        <h2 className="text-sm font-bold tracking-wider uppercase text-neutral-500">Editor</h2>
       </div>
       <div className="flex-1 overflow-y-auto">
         <Section title="Project">
@@ -317,7 +317,7 @@ export function Editor({
                 className={`px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider ${
                   g.id === activeGameId
                     ? 'bg-amber-400 text-neutral-950'
-                    : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
+                    : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
                 }`}
               >
                 #{g.index} {g.title.slice(0, 16)}
@@ -349,7 +349,7 @@ export function Editor({
               Resolve missing icons
             </button>
             {resolveStatus ? (
-              <span className="text-xs text-neutral-300">{resolveStatus}</span>
+              <span className="text-xs text-neutral-700">{resolveStatus}</span>
             ) : null}
           </div>
         </Section>
@@ -372,7 +372,7 @@ export function Editor({
               <button
                 type="button"
                 onClick={() => removeGame(game.id)}
-                className="self-start text-xs text-red-400 hover:underline mt-1"
+                className="self-start text-xs text-red-600 hover:underline mt-1"
               >
                 Remove this game
               </button>
@@ -413,7 +413,7 @@ export function Editor({
             </Section>
           </div>
         ) : (
-          <div className="px-4 py-6 text-sm text-neutral-500">
+          <div className="px-4 py-6 text-sm text-neutral-600">
             No games yet. Click <strong>+ Add</strong> above to start.
           </div>
         )}
@@ -517,11 +517,11 @@ function AppendContentModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur flex items-center justify-center p-6"
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur flex items-center justify-center p-6"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-xl flex flex-col gap-3 p-5 max-h-[90vh]"
+        className="w-full max-w-2xl bg-neutral-50 border border-neutral-200 rounded-xl flex flex-col gap-3 p-5 max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
@@ -529,12 +529,12 @@ function AppendContentModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-xs text-neutral-400 hover:text-neutral-100"
+            className="text-xs text-neutral-500 hover:text-neutral-900"
           >
             ✕
           </button>
         </div>
-        <p className="text-xs text-neutral-400">
+        <p className="text-xs text-neutral-500">
           Paste content in the same format as the source .docx. Parsed games will be added to the end
           of this project.
         </p>
@@ -544,22 +544,22 @@ function AppendContentModal({
           onChange={(e) => setContent(e.target.value)}
           placeholder={placeholder}
           rows={14}
-          className="bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs font-mono text-neutral-100 focus:outline-none focus:border-amber-400 resize-y flex-1 min-h-[200px]"
+          className="bg-white border border-neutral-300 rounded-md px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-amber-400 resize-y flex-1 min-h-[200px]"
         />
-        {err ? <p className="text-xs text-red-400">{err}</p> : null}
+        {err ? <p className="text-xs text-red-600">{err}</p> : null}
 
         {review ? (
-          <div className="border border-amber-500/40 bg-amber-950/20 rounded-md p-3 flex flex-col gap-2 overflow-y-auto">
-            <div className="text-[11px] uppercase tracking-wider text-amber-300 font-bold">
+          <div className="border border-amber-500/40 bg-amber-50 rounded-md p-3 flex flex-col gap-2 overflow-y-auto">
+            <div className="text-[11px] uppercase tracking-wider text-amber-700 font-bold">
               Reformatted to the required {template} format
             </div>
-            <p className="text-xs text-neutral-300">
+            <p className="text-xs text-neutral-700">
               Your content wasn’t in the required format
               {review.reason ? ` (${review.reason})` : ''}. Review/edit the reformatted version
               below, then append.
             </p>
             {review.stillInvalid ? (
-              <p className="text-xs text-red-300">
+              <p className="text-xs text-red-600">
                 Heads up: it still may not fully match the expected structure — tweak if needed.
               </p>
             ) : null}
@@ -567,7 +567,7 @@ function AppendContentModal({
               value={review.text}
               onChange={(e) => setReview((r) => (r ? { ...r, text: e.target.value } : r))}
               rows={12}
-              className="bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs font-mono text-neutral-100 focus:outline-none focus:border-amber-400 resize-y"
+              className="bg-white border border-neutral-300 rounded-md px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-amber-400 resize-y"
             />
           </div>
         ) : null}
@@ -578,7 +578,7 @@ function AppendContentModal({
               type="button"
               onClick={() => setReview(null)}
               disabled={busy}
-              className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-200 disabled:opacity-50"
+              className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-900 disabled:opacity-50"
             >
               Back
             </button>
@@ -586,7 +586,7 @@ function AppendContentModal({
               type="button"
               onClick={() => doParse(content.trim())}
               disabled={busy}
-              className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-200 disabled:opacity-50"
+              className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-900 disabled:opacity-50"
             >
               Use original
             </button>
@@ -605,7 +605,7 @@ function AppendContentModal({
               type="button"
               onClick={onClose}
               disabled={busy}
-              className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-200 disabled:opacity-50"
+              className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-900 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -690,15 +690,15 @@ function RefreshFromAppMagic({
       >
         {busy ? 'Refreshing…' : '↻ Refresh from AppMagic'}
       </button>
-      {msg ? <span className="text-[11px] text-emerald-400">{msg}</span> : null}
-      {err ? <span className="text-[11px] text-red-400">{err}</span> : null}
+      {msg ? <span className="text-[11px] text-emerald-700">{msg}</span> : null}
+      {err ? <span className="text-[11px] text-red-600">{err}</span> : null}
     </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-b border-neutral-800 px-4 py-4">
+    <section className="border-b border-neutral-200 px-4 py-4">
       <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-3">{title}</h3>
       <div className="flex flex-col gap-3">{children}</div>
     </section>
@@ -720,10 +720,10 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[11px] uppercase tracking-wider text-neutral-400">{label}</span>
+      <span className="text-[11px] uppercase tracking-wider text-neutral-500">{label}</span>
       <input
         type="text"
-        className="bg-neutral-900 border border-neutral-700 rounded-md px-2 py-1.5 text-sm text-neutral-100 focus:outline-none focus:border-amber-400"
+        className="bg-white border border-neutral-300 rounded-md px-2 py-1.5 text-sm text-neutral-900 focus:outline-none focus:border-amber-400"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -744,9 +744,9 @@ function TextArea({
 }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[11px] uppercase tracking-wider text-neutral-400">{label}</span>
+      <span className="text-[11px] uppercase tracking-wider text-neutral-500">{label}</span>
       <textarea
-        className="bg-neutral-900 border border-neutral-700 rounded-md px-2 py-1.5 text-sm text-neutral-100 focus:outline-none focus:border-amber-400 resize-y min-h-[80px]"
+        className="bg-white border border-neutral-300 rounded-md px-2 py-1.5 text-sm text-neutral-900 focus:outline-none focus:border-amber-400 resize-y min-h-[80px]"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -767,9 +767,9 @@ function Select({
 }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[11px] uppercase tracking-wider text-neutral-400">{label}</span>
+      <span className="text-[11px] uppercase tracking-wider text-neutral-500">{label}</span>
       <select
-        className="bg-neutral-900 border border-neutral-700 rounded-md px-2 py-1.5 text-sm text-neutral-100 focus:outline-none focus:border-amber-400"
+        className="bg-white border border-neutral-300 rounded-md px-2 py-1.5 text-sm text-neutral-900 focus:outline-none focus:border-amber-400"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -802,8 +802,8 @@ function ImageField({
     <div className="flex flex-col gap-2">
       {current ? (
         <div className="flex items-center gap-3">
-          <img src={proxyUrl(current)} alt="" referrerPolicy="no-referrer" className="w-16 h-16 object-cover rounded-md border border-neutral-700" />
-          <button type="button" onClick={() => onSet('')} className="text-xs text-red-400 hover:underline">
+          <img src={proxyUrl(current)} alt="" referrerPolicy="no-referrer" className="w-16 h-16 object-cover rounded-md border border-neutral-300" />
+          <button type="button" onClick={() => onSet('')} className="text-xs text-red-600 hover:underline">
             Clear
           </button>
         </div>
@@ -827,12 +827,12 @@ function ImageField({
             setBusy(false);
           }
         }}
-        className="text-xs text-neutral-400 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:bg-neutral-800 file:text-neutral-200 file:text-xs"
+        className="text-xs text-neutral-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:bg-neutral-100 file:text-neutral-700 file:text-xs"
       />
       <div className="flex gap-2">
         <input
           type="text"
-          className="flex-1 bg-neutral-900 border border-neutral-700 rounded-md px-2 py-1 text-xs text-neutral-100 focus:outline-none focus:border-amber-400"
+          className="flex-1 bg-white border border-neutral-300 rounded-md px-2 py-1 text-xs text-neutral-900 focus:outline-none focus:border-amber-400"
           placeholder="…or paste image URL"
           value={urlInput}
           onChange={(e) => setUrlInput(e.target.value)}
@@ -845,13 +845,13 @@ function ImageField({
               setUrlInput('');
             }
           }}
-          className="text-xs bg-neutral-800 hover:bg-neutral-700 rounded-md px-2 py-1"
+          className="text-xs bg-neutral-100 hover:bg-neutral-200 text-neutral-900 rounded-md px-2 py-1"
         >
           Set
         </button>
       </div>
-      {busy ? <p className="text-xs text-neutral-400">Uploading…</p> : null}
-      {err ? <p className="text-xs text-red-400">{err}</p> : null}
+      {busy ? <p className="text-xs text-neutral-500">Uploading…</p> : null}
+      {err ? <p className="text-xs text-red-600">{err}</p> : null}
     </div>
   );
 }
@@ -870,18 +870,18 @@ function InspirationEditor({
   return (
     <div className="flex flex-col gap-2">
       {values.map((ins, i) => (
-        <div key={i} className="flex gap-2 items-start bg-neutral-900 border border-neutral-800 rounded-md p-2">
+        <div key={i} className="flex gap-2 items-start bg-neutral-50 border border-neutral-200 rounded-md p-2">
           {ins.iconSrc ? (
             <img src={proxyUrl(ins.iconSrc)} alt="" referrerPolicy="no-referrer" className="w-10 h-10 rounded-md object-cover flex-none" />
           ) : (
-            <div className="w-10 h-10 rounded-md bg-neutral-800 flex items-center justify-center text-[9px] text-neutral-500 flex-none">
+            <div className="w-10 h-10 rounded-md bg-neutral-100 flex items-center justify-center text-[9px] text-neutral-500 flex-none">
               icon
             </div>
           )}
           <div className="flex-1 flex flex-col gap-1.5">
             <input
               type="text"
-              className="w-full bg-neutral-950 border border-neutral-700 rounded-md px-2 py-1 text-sm text-neutral-100 focus:outline-none focus:border-amber-400"
+              className="w-full bg-white border border-neutral-300 rounded-md px-2 py-1 text-sm text-neutral-900 focus:outline-none focus:border-amber-400"
               value={ins.name}
               onChange={(e) => {
                 const next = [...values];
@@ -911,7 +911,7 @@ function InspirationEditor({
                     /* inline error */
                   }
                 }}
-                className="text-[10px] text-neutral-400 file:mr-1 file:py-0.5 file:px-1.5 file:rounded file:border-0 file:bg-neutral-800 file:text-neutral-200 file:text-[10px] min-w-0 flex-1"
+                className="text-[10px] text-neutral-500 file:mr-1 file:py-0.5 file:px-1.5 file:rounded file:border-0 file:bg-neutral-100 file:text-neutral-700 file:text-[10px] min-w-0 flex-1"
               />
               <button
                 type="button"
@@ -939,7 +939,7 @@ function InspirationEditor({
                     /* inline error */
                   }
                 }}
-                className="text-[10px] text-emerald-400 hover:underline disabled:text-neutral-600 disabled:no-underline"
+                className="text-[10px] text-emerald-700 hover:underline disabled:text-neutral-400 disabled:no-underline"
                 title="Auto-resolve from iTunes / Play Store"
               >
                 fetch
@@ -952,7 +952,7 @@ function InspirationEditor({
                     next[i] = { ...ins, iconSrc: undefined };
                     onChange(next);
                   }}
-                  className="text-[10px] text-red-400 hover:underline"
+                  className="text-[10px] text-red-600 hover:underline"
                 >
                   clear
                 </button>
@@ -962,7 +962,7 @@ function InspirationEditor({
           <button
             type="button"
             onClick={() => onChange(values.filter((_, j) => j !== i))}
-            className="text-xs text-red-400 hover:underline px-1"
+            className="text-xs text-red-600 hover:underline px-1"
           >
             ✕
           </button>
@@ -971,7 +971,7 @@ function InspirationEditor({
       <button
         type="button"
         onClick={() => onChange([...values, { name: '' }])}
-        className="text-xs bg-neutral-800 hover:bg-neutral-700 rounded-md px-2 py-1 self-start"
+        className="text-xs bg-neutral-100 hover:bg-neutral-200 text-neutral-900 rounded-md px-2 py-1 self-start"
       >
         + Add inspiration
       </button>
@@ -989,12 +989,12 @@ function VersionEditor({
   return (
     <div className="flex flex-col gap-2">
       {versions.map((v, i) => (
-        <div key={i} className="bg-neutral-900 rounded-md p-2 flex flex-col gap-1.5 border border-neutral-800">
+        <div key={i} className="bg-neutral-50 rounded-md p-2 flex flex-col gap-1.5 border border-neutral-200">
           <div className="flex gap-2">
             <input
               type="text"
               placeholder="1.2.0"
-              className="w-24 bg-neutral-950 border border-neutral-700 rounded-md px-2 py-1 text-xs focus:outline-none focus:border-amber-400"
+              className="w-24 bg-white border border-neutral-300 rounded-md px-2 py-1 text-xs text-neutral-900 focus:outline-none focus:border-amber-400"
               value={v.version}
               onChange={(e) => {
                 const next = [...versions];
@@ -1005,7 +1005,7 @@ function VersionEditor({
             <input
               type="text"
               placeholder="Jan 06, 2026"
-              className="flex-1 bg-neutral-950 border border-neutral-700 rounded-md px-2 py-1 text-xs focus:outline-none focus:border-amber-400"
+              className="flex-1 bg-white border border-neutral-300 rounded-md px-2 py-1 text-xs text-neutral-900 focus:outline-none focus:border-amber-400"
               value={v.date}
               onChange={(e) => {
                 const next = [...versions];
@@ -1014,7 +1014,7 @@ function VersionEditor({
               }}
             />
             <select
-              className="bg-neutral-950 border border-neutral-700 rounded-md px-1 py-1 text-xs"
+              className="bg-white border border-neutral-300 rounded-md px-1 py-1 text-xs text-neutral-900"
               value={v.color ?? 'orange'}
               onChange={(e) => {
                 const next = [...versions];
@@ -1031,7 +1031,7 @@ function VersionEditor({
             <button
               type="button"
               onClick={() => onChange(versions.filter((_, j) => j !== i))}
-              className="text-xs text-red-400 hover:underline px-1"
+              className="text-xs text-red-600 hover:underline px-1"
             >
               ✕
             </button>
@@ -1039,7 +1039,7 @@ function VersionEditor({
           <input
             type="text"
             placeholder="Release note"
-            className="bg-neutral-950 border border-neutral-700 rounded-md px-2 py-1 text-xs focus:outline-none focus:border-amber-400"
+            className="bg-white border border-neutral-300 rounded-md px-2 py-1 text-xs text-neutral-900 focus:outline-none focus:border-amber-400"
             value={v.note}
             onChange={(e) => {
               const next = [...versions];
@@ -1052,7 +1052,7 @@ function VersionEditor({
       <button
         type="button"
         onClick={() => onChange([...versions, { version: '', date: '', note: 'No release description', color: 'orange' }])}
-        className="text-xs bg-neutral-800 hover:bg-neutral-700 rounded-md px-2 py-1 self-start"
+        className="text-xs bg-neutral-100 hover:bg-neutral-200 text-neutral-900 rounded-md px-2 py-1 self-start"
       >
         + Add version
       </button>
@@ -1081,15 +1081,15 @@ function FontOverrideGrid<K extends string>({
         return (
           <div
             key={k}
-            className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-md px-2 py-1.5"
+            className="flex items-center gap-2 bg-neutral-50 border border-neutral-200 rounded-md px-2 py-1.5"
           >
-            <span className="flex-1 text-[11px] text-neutral-300 truncate">{labels[k]}</span>
+            <span className="flex-1 text-[11px] text-neutral-700 truncate">{labels[k]}</span>
             <input
               type="number"
               min={6}
               max={400}
               step={1}
-              className="w-16 bg-neutral-950 border border-neutral-700 rounded-md px-1.5 py-1 text-xs text-neutral-100 focus:outline-none focus:border-amber-400"
+              className="w-16 bg-white border border-neutral-300 rounded-md px-1.5 py-1 text-xs text-neutral-900 focus:outline-none focus:border-amber-400"
               placeholder={String(placeholder)}
               value={typeof current === 'number' ? current : ''}
               onChange={(e) => {
@@ -1109,13 +1109,13 @@ function FontOverrideGrid<K extends string>({
               <button
                 type="button"
                 onClick={() => onChange({ [k]: undefined } as Partial<Record<K, number | undefined>>)}
-                className="text-[10px] text-neutral-500 hover:text-red-400"
+                className="text-[10px] text-neutral-500 hover:text-red-600"
                 title="Reset to default"
               >
                 ↺
               </button>
             ) : (
-              <span className="text-[10px] text-neutral-600 w-3">·</span>
+              <span className="text-[10px] text-neutral-400 w-3">·</span>
             )}
           </div>
         );
@@ -1154,7 +1154,7 @@ function SlideFontSection({
 
   return (
     <Section title={title}>
-      <p className="text-[10px] text-neutral-500 -mt-2 mb-1">
+      <p className="text-[10px] text-neutral-600 -mt-2 mb-1">
         Blank = default. Edits here apply to this slide only.
       </p>
       {!isMarket ? (
@@ -1173,7 +1173,7 @@ function SlideFontSection({
       {!isTitle && slide.kind === 'games'
         ? slide.games.map((g) => (
             <div key={g.id} className="mt-3 flex flex-col gap-2">
-              <div className="text-[10px] uppercase tracking-wider text-amber-300">
+              <div className="text-[10px] uppercase tracking-wider text-amber-600">
                 Game on this slide · #{g.index} {g.title}
               </div>
               <FontOverrideGrid<GameFontKey>
@@ -1202,7 +1202,7 @@ function SlideFontSection({
       {isMarket && slide.kind === 'market'
         ? slide.games.map((g) => (
             <div key={g.id} className="mt-3 flex flex-col gap-2">
-              <div className="text-[10px] uppercase tracking-wider text-amber-300">
+              <div className="text-[10px] uppercase tracking-wider text-amber-600">
                 Premium · #{g.index} {g.title}
               </div>
               <FontOverrideGrid<PremiumFontKey>

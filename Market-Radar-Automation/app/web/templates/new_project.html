@@ -3,32 +3,32 @@
 
 {% block extra_head %}
 <style>
-body { overflow-y: auto; background: #111; }
+body { overflow-y: auto; background: #f7f8fa; }
 .np-wrap {
   max-width: 680px; margin: 0 auto;
   padding: calc(var(--topbar-height) + 48px) 24px 80px;
   min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
 }
-h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
-.subtitle { font-size: 14px; color: #666; margin-bottom: 32px; }
+h1 { font-size: 24px; font-weight: 800; color: #111827; margin-bottom: 6px; }
+.subtitle { font-size: 14px; color: #6b7280; margin-bottom: 32px; }
 
 /* ── Project name input ────────────────────────────────────────────────── */
 .name-field { margin-bottom: 32px; }
-.name-field label { display: block; font-size: 11px; font-weight: 700; color: #666;
+.name-field label { display: block; font-size: 11px; font-weight: 700; color: #6b7280;
   text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
 .name-field input {
-  width: 100%; padding: 12px 16px; background: #1c1c1c;
-  border: 1px solid #333; border-radius: 8px; color: #eee;
+  width: 100%; padding: 12px 16px; background: #ffffff;
+  border: 1px solid #d1d5db; border-radius: 8px; color: #111827;
   font-size: 15px; outline: none; transition: border-color .15s;
 }
 .name-field input:focus { border-color: var(--yellow); }
-.name-field input::placeholder { color: #444; }
+.name-field input::placeholder { color: #9ca3af; }
 
 /* ── Option cards ────────────────────────────────────────────────────────── */
 .options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
 .option-card {
-  background: #1c1c1c; border: 2px solid #2a2a2a;
+  background: #ffffff; border: 2px solid #e5e7eb;
   border-radius: 14px; padding: 28px 24px;
   cursor: pointer; text-align: left;
   transition: border-color .2s, background .2s;
@@ -36,23 +36,23 @@ h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
 }
 .option-card:hover, .option-card.selected {
   border-color: var(--yellow);
-  background: #201e10;
+  background: #fdf6d0;
 }
 .option-icon { font-size: 36px; margin-bottom: 14px; display: block; }
-.option-title { font-size: 16px; font-weight: 800; color: #eee; margin-bottom: 6px; }
-.option-desc { font-size: 13px; color: #666; line-height: 1.5; }
+.option-title { font-size: 16px; font-weight: 800; color: #111827; margin-bottom: 6px; }
+.option-desc { font-size: 13px; color: #6b7280; line-height: 1.5; }
 .option-badge {
   position: absolute; top: 12px; right: 12px;
-  background: var(--yellow); color: #000;
+  background: var(--yellow); color: #0d0d0d;
   font-size: 9px; font-weight: 800; text-transform: uppercase;
   padding: 2px 7px; border-radius: 4px; letter-spacing: .5px;
 }
 .sample-link {
   display: inline-flex; align-items: center; gap: 5px;
-  margin-top: 12px; font-size: 12px; color: #888;
+  margin-top: 12px; font-size: 12px; color: #6b7280;
   text-decoration: none; transition: color .15s;
 }
-.sample-link:hover { color: var(--yellow); }
+.sample-link:hover { color: #9a7d0a; }
 
 /* ── JSON upload zone ────────────────────────────────────────────────────── */
 .json-zone {
@@ -60,101 +60,101 @@ h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
 }
 .json-zone.visible { display: block; }
 .json-drop {
-  border: 2px dashed #333; border-radius: 10px;
+  border: 2px dashed #d1d5db; border-radius: 10px;
   padding: 28px; text-align: center; cursor: pointer;
-  color: #555; font-size: 14px; transition: border-color .15s, background .15s;
+  color: #9ca3af; font-size: 14px; transition: border-color .15s, background .15s;
 }
-.json-drop:hover, .json-drop.drag-over { border-color: var(--yellow); background: #1e1c10; color: #ccc; }
+.json-drop:hover, .json-drop.drag-over { border-color: var(--yellow); background: #fdf6d0; color: #374151; }
 .json-drop input { display: none; }
-.json-loaded { color: #4caf50; font-size: 13px; font-weight: 600; margin-top: 8px; text-align: center; }
+.json-loaded { color: #15803d; font-size: 13px; font-weight: 600; margin-top: 8px; text-align: center; }
 
 /* ── Validation panel ────────────────────────────────────────────────────── */
 .validation-panel {
   margin-top: 24px; border-radius: 10px; overflow: hidden;
-  border: 1px solid #2a2a2a;
+  border: 1px solid #e5e7eb;
 }
 .val-header {
   padding: 12px 16px; display: flex; align-items: center; gap: 10px;
   font-size: 13px; font-weight: 700;
 }
-.val-header.all-ok { background: #0d2b0d; color: #4caf50; border-bottom: 1px solid #1a4a1a; }
-.val-header.has-errors { background: #2b0d0d; color: #ef5350; border-bottom: 1px solid #4a1a1a; }
-.val-header.has-warnings { background: #2b1e0d; color: #ffb74d; border-bottom: 1px solid #4a350d; }
+.val-header.all-ok { background: #dcfce7; color: #15803d; border-bottom: 1px solid #bbf7d0; }
+.val-header.has-errors { background: #fee2e2; color: #c0392b; border-bottom: 1px solid #fecaca; }
+.val-header.has-warnings { background: #fef3c7; color: #b45309; border-bottom: 1px solid #fde68a; }
 
-.val-body { background: #181818; padding: 12px 0; }
+.val-body { background: #ffffff; padding: 12px 0; }
 .val-issue {
   display: flex; gap: 12px; padding: 10px 16px;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid #e5e7eb;
 }
 .val-issue:last-child { border-bottom: none; }
 .val-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
 .val-content { flex: 1; min-width: 0; }
-.val-msg { font-size: 13px; color: #ddd; line-height: 1.45; }
-.val-field { font-size: 10px; color: #555; font-family: monospace; margin-top: 2px; }
-.val-suggestion { font-size: 12px; color: #888; margin-top: 6px; line-height: 1.5;
-  white-space: pre-wrap; background: #111; border-left: 3px solid #333;
+.val-msg { font-size: 13px; color: #111827; line-height: 1.45; }
+.val-field { font-size: 10px; color: #9ca3af; font-family: monospace; margin-top: 2px; }
+.val-suggestion { font-size: 12px; color: #6b7280; margin-top: 6px; line-height: 1.5;
+  white-space: pre-wrap; background: #f1f3f5; border-left: 3px solid #d1d5db;
   padding: 6px 10px; border-radius: 0 4px 4px 0; }
 
 /* ── Text paste zone ─────────────────────────────────────────────────────── */
 .text-zone { margin-top: 28px; display: none; }
 .text-zone.visible { display: block; }
 .text-zone label {
-  display: block; font-size: 11px; font-weight: 700; color: #666;
+  display: block; font-size: 11px; font-weight: 700; color: #6b7280;
   text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;
 }
 .text-zone textarea {
   width: 100%; min-height: 200px; padding: 14px 16px;
-  background: #1c1c1c; border: 1px solid #333; border-radius: 8px;
-  color: #ddd; font-size: 13px; font-family: monospace; line-height: 1.6;
+  background: #ffffff; border: 1px solid #d1d5db; border-radius: 8px;
+  color: #111827; font-size: 13px; font-family: monospace; line-height: 1.6;
   resize: vertical; outline: none; transition: border-color .15s;
 }
 .text-zone textarea:focus { border-color: var(--yellow); }
-.text-zone textarea::placeholder { color: #444; }
+.text-zone textarea::placeholder { color: #9ca3af; }
 .text-format-hint {
   margin-top: 10px; padding: 12px 14px;
-  background: #181818; border: 1px solid #252525; border-radius: 8px;
-  font-size: 12px; color: #555; line-height: 1.7; font-family: monospace;
+  background: #f1f3f5; border: 1px solid #e5e7eb; border-radius: 8px;
+  font-size: 12px; color: #6b7280; line-height: 1.7; font-family: monospace;
 }
-.text-format-hint strong { color: #888; }
+.text-format-hint strong { color: #374151; }
 
 /* ── Parsed slides preview ───────────────────────────────────────────────── */
 .parsed-preview {
   margin-top: 16px; border-radius: 10px; overflow: hidden;
-  border: 1px solid #2a2a2a;
+  border: 1px solid #e5e7eb;
 }
 .parsed-header {
-  padding: 10px 14px; background: #0d2b0d; color: #4caf50;
-  font-size: 13px; font-weight: 700; border-bottom: 1px solid #1a4a1a;
+  padding: 10px 14px; background: #dcfce7; color: #15803d;
+  font-size: 13px; font-weight: 700; border-bottom: 1px solid #bbf7d0;
 }
 .parsed-slide {
-  padding: 10px 16px; border-bottom: 1px solid #222;
+  padding: 10px 16px; border-bottom: 1px solid #e5e7eb;
   display: flex; gap: 10px; align-items: flex-start;
-  background: #181818; font-size: 13px; color: #ddd;
+  background: #ffffff; font-size: 13px; color: #111827;
 }
 .parsed-slide:last-child { border-bottom: none; }
-.parsed-num { color: #555; font-size: 11px; font-weight: 700; min-width: 24px; padding-top: 2px; }
+.parsed-num { color: #9ca3af; font-size: 11px; font-weight: 700; min-width: 24px; padding-top: 2px; }
 .parsed-info { flex: 1; }
-.parsed-game { font-weight: 700; color: #eee; margin-bottom: 3px; }
-.parsed-insps { font-size: 12px; color: #666; }
-.parsed-concept { color: var(--yellow); font-size: 11px; margin-left: 4px; }
+.parsed-game { font-weight: 700; color: #111827; margin-bottom: 3px; }
+.parsed-insps { font-size: 12px; color: #6b7280; }
+.parsed-concept { color: #9a7d0a; font-size: 11px; margin-left: 4px; }
 
 /* ── Actions ─────────────────────────────────────────────────────────────── */
 .actions { margin-top: 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.back-link { font-size: 13px; color: #555; text-decoration: none; }
-.back-link:hover { color: #aaa; }
-.error { color: #e05050; font-size: 13px; margin-top: 8px; }
+.back-link { font-size: 13px; color: #6b7280; text-decoration: none; }
+.back-link:hover { color: #111827; }
+.error { color: #c0392b; font-size: 13px; margin-top: 8px; }
 
 /* ── Progress box ────────────────────────────────────────────────────────── */
 .progress-box {
-  margin-top: 24px; background: #1a1a1a; border: 1px solid #2a2a2a;
+  margin-top: 24px; background: #ffffff; border: 1px solid #e5e7eb;
   border-radius: 12px; padding: 20px 24px;
 }
 .progress-box-title {
-  font-size: 13px; font-weight: 700; color: #eee; margin-bottom: 14px;
+  font-size: 13px; font-weight: 700; color: #111827; margin-bottom: 14px;
   display: flex; align-items: center; gap: 10px;
 }
 .progress-bar-track {
-  height: 8px; background: #2a2a2a; border-radius: 4px; overflow: hidden; margin-bottom: 10px;
+  height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin-bottom: 10px;
 }
 .progress-bar-fill {
   height: 100%; background: var(--yellow); border-radius: 4px;
@@ -162,11 +162,11 @@ h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
 }
 .progress-counts {
   display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; color: #666;
+  font-size: 12px; color: #6b7280;
 }
-.progress-counts strong { color: var(--yellow); font-size: 14px; }
+.progress-counts strong { color: #9a7d0a; font-size: 14px; }
 .progress-current-title {
-  margin-top: 10px; font-size: 12px; color: #555;
+  margin-top: 10px; font-size: 12px; color: #6b7280;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 </style>
@@ -174,7 +174,7 @@ h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
 
 {% block topbar_center %}
   <span class="sep">|</span>
-  <a href="/" style="font-size:13px;color:#888;text-decoration:none">← Projects</a>
+  <a href="/" style="font-size:13px;color:#6b7280;text-decoration:none">← Projects</a>
 {% endblock %}
 
 {% block body %}
@@ -248,13 +248,13 @@ h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
                 <span>
                   <span x-text="insp.name"></span>
                   <template x-if="insp.publisher">
-                    <span style="color:#888"> by <span x-text="insp.publisher"></span></span>
+                    <span style="color:#6b7280"> by <span x-text="insp.publisher"></span></span>
                   </template>
                   <template x-if="!insp.publisher">
                     <span class="parsed-concept">⚡ concept</span>
                   </template>
                   <template x-if="j < s.inspirations.length - 1">
-                    <span style="color:#444"> · </span>
+                    <span style="color:#9ca3af"> · </span>
                   </template>
                 </span>
               </template>
@@ -277,8 +277,8 @@ h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
       <div x-show="!jsonFileName">📂 Click or drag your JSON brief here</div>
       <div x-show="jsonFileName" class="json-loaded">✓ <span x-text="jsonFileName"></span></div>
     </div>
-    <p style="font-size:11px;color:#444;margin-top:8px;text-align:center">
-      Don't have a JSON? <a href="/sample-brief.json" download style="color:#666;text-decoration:underline">Download the sample</a> and edit it.
+    <p style="font-size:11px;color:#9ca3af;margin-top:8px;text-align:center">
+      Don't have a JSON? <a href="/sample-brief.json" download style="color:#6b7280;text-decoration:underline">Download the sample</a> and edit it.
     </p>
   </div>
 
