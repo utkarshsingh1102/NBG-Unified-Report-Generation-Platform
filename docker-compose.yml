@@ -1,0 +1,70 @@
+# NBG Suite — convenience dev compose (mirrors ./start-all.sh).
+#
+# NOTE: The verified, supported path is ./start-all.sh on the host. This compose
+# is a best-effort dev-mode mirror (bind-mounts + base images running each app's
+# dev server) and installs deps at container start. The Promising service pulls
+# a Playwright base image because it shells out to headless Chromium for export.
+# Only the gateway publishes a port; everything else talks over the compose net.
+
+services:
+  promising:
+    image: mcr.microsoft.com/playwright:v1.59.1-noble
+    working_dir: /app/web
+    volumes:
+      - ./Promising-Report-V2:/app
+    environment:
+      NEXT_PUBLIC_BASE_PATH: /promising
+      GAME_ICON_API_URL: http://search-api:3001
+      PORT: "3000"
+    command: sh -c "npm install && npm run dev"
+    expose: ["3000"]
+
+  search-api:
+    image: node:20-bookworm
+    working_dir: /app/server
+    volumes:
+      - ./game-search-service:/app
+    environment:
+      PORT: "3001"
+      CLIENT_ORIGIN: "http://localhost:8080"
+    command: sh -c "npm install && npm start"
+    expose: ["3001"]
+
+  search-client:
+    image: node:20-bookworm
+    working_dir: /app/client
+    volumes:
+      - ./game-search-service:/app
+    environment:
+      VITE_BASE: /search/
+      VITE_API_BASE: /search/api
+      VITE_HMR_CLIENT_PORT: "8080"
+    # --host so Vite is reachable from the gateway container.
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    expose: ["5173"]
+
+  market:
+    build: ./Market-Radar-Automation
+    environment:
+      GAME_ICON_API_URL: http://search-api:3001
+    # Deep-linked on its own host port (the Market card opens this directly).
+    ports:
+      - "8000:8000"
+
+  gateway:
+    build: ./launcher
+    environment:
+      PORT: "8080"
+      PROMISING_URL: http://promising:3000
+      SEARCH_URL: http://search-client:5173
+      SEARCH_API_URL: http://search-api:3001
+      MARKET_URL: http://market:8000
+      # Browser-facing link for the Market card (host port, not the compose net):
+      MARKET_PUBLIC_URL: http://localhost:8000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - promising
+      - search-api
+      - search-client
+      - market

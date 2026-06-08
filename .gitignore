@@ -1,0 +1,51 @@
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+
+# ── Secrets / env (NEVER commit real keys) ──────────────────────────────────
+# .env.example files are kept (they contain no secrets and are not matched here).
+.env
+.env.local
+.env.*.local
+*.local
+
+# ── Node / build output ─────────────────────────────────────────────────────
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+dist/
+**/dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# ── Runtime data / caches / logs (generated, not code) ──────────────────────
+/logs
+logs/
+**/.scrape-cache/
+Promising-Report-V2/web/data/
+Market-Radar-Automation/storage/
+
+# ── Databases ───────────────────────────────────────────────────────────────
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# ── Playwright artifacts ─────────────────────────────────────────────────────
+**/playwright-report/
+**/test-results/
+
+# ── Oversized asset (exceeds GitHub's 100MB hard limit) ─────────────────────
+Promising-Report-V2/Overall Report/overall-report-sample.pdf
