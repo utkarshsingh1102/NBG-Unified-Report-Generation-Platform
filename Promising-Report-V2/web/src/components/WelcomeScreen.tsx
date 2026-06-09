@@ -318,63 +318,6 @@ export function WelcomeScreen() {
                   Change template
                 </button>
               </div>
-
-              {review ? (
-                <div className="mt-1 border border-amber-500/40 bg-amber-50 rounded-md p-3 flex flex-col gap-2">
-                  <div className="text-[11px] uppercase tracking-wider text-amber-700 font-bold">
-                    Content reformatted to the required {template} format
-                  </div>
-                  <p className="text-xs text-neutral-700">
-                    Your content wasn’t in the required format
-                    {review.reason ? ` (${review.reason})` : ''}. We reformatted it below —
-                    review/edit, then continue. Nothing has been created yet.
-                  </p>
-                  {review.stillInvalid ? (
-                    <p className="text-xs text-red-600">
-                      Heads up: the reformatted text still doesn’t fully match the expected
-                      structure — you may need to tweak it before it parses cleanly.
-                    </p>
-                  ) : null}
-                  <textarea
-                    value={review.text}
-                    onChange={(e) =>
-                      setReview((r) => (r ? { ...r, text: e.target.value } : r))
-                    }
-                    rows={10}
-                    className="bg-white border border-neutral-300 rounded-md px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-amber-400 resize-y"
-                  />
-                  <div className="flex gap-2 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const t = review.text;
-                        setReview(null);
-                        void doCreate(t);
-                      }}
-                      className="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
-                    >
-                      Use this &amp; continue
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setReview(null);
-                        void doCreate(pastedContent.trim());
-                      }}
-                      className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
-                    >
-                      Use my original anyway
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setReview(null)}
-                      className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              ) : null}
             </div>
           ) : null}
         </div>
@@ -411,7 +354,116 @@ export function WelcomeScreen() {
       </main>
 
       {progress ? <ProgressOverlay progress={progress} /> : null}
+      {(checking || review) && !progress ? (
+        <FormatCheckModal
+          checking={checking}
+          review={review}
+          template={template}
+          onChange={(text) => setReview((r) => (r ? { ...r, text } : r))}
+          onCancel={() => {
+            setReview(null);
+            setChecking(false);
+          }}
+          onContinue={() => {
+            if (!review) return;
+            const t = review.text;
+            setReview(null);
+            void doCreate(t);
+          }}
+        />
+      ) : null}
       {showMarketUC ? <UnderConstructionModal onClose={() => setShowMarketUC(false)} /> : null}
+    </div>
+  );
+}
+
+function FormatCheckModal({
+  checking,
+  review,
+  template,
+  onChange,
+  onCancel,
+  onContinue,
+}: {
+  checking: boolean;
+  review: { text: string; reason?: string; stillInvalid?: boolean } | null;
+  template: TemplateKind | null;
+  onChange: (text: string) => void;
+  onCancel: () => void;
+  onContinue: () => void;
+}) {
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur flex items-center justify-center p-6"
+      onClick={onCancel}
+    >
+      <div
+        className="w-full max-w-2xl bg-neutral-50 border border-neutral-200 rounded-xl flex flex-col gap-3 p-5 max-h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {!review ? (
+          // Format check in progress.
+          <div className="flex flex-col items-center justify-center gap-3 py-10">
+            <div className="h-8 w-8 rounded-full border-2 border-amber-400 border-t-transparent animate-spin" />
+            <p className="text-sm font-bold uppercase tracking-wider text-neutral-700">
+              Checking format…
+            </p>
+            <p className="text-xs text-neutral-500">
+              Validating your content against the required {template} format.
+            </p>
+          </div>
+        ) : (
+          // Reformatted content review.
+          <>
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-black uppercase tracking-wider">Review reformatted content</h2>
+              <button
+                type="button"
+                onClick={onCancel}
+                className="text-xs text-neutral-500 hover:text-neutral-900"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="text-[11px] uppercase tracking-wider text-amber-700 font-bold">
+              Content reformatted to the required {template} format
+            </div>
+            <p className="text-xs text-neutral-700">
+              Your content wasn’t in the required format
+              {review.reason ? ` (${review.reason})` : ''}. We reformatted it below — review/edit,
+              then continue. Nothing has been created yet.
+            </p>
+            {review.stillInvalid ? (
+              <p className="text-xs text-red-600">
+                Heads up: the reformatted text still doesn’t fully match the expected structure — you
+                may need to tweak it before it parses cleanly.
+              </p>
+            ) : null}
+            <textarea
+              value={review.text}
+              onChange={(e) => onChange(e.target.value)}
+              rows={16}
+              className="bg-white border border-neutral-300 rounded-md px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-amber-400 resize-y overflow-y-auto flex-1 min-h-[200px]"
+            />
+            <div className="flex justify-end gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={onCancel}
+                className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={onContinue}
+                className="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
+              >
+                Use this &amp; continue
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
-import fs from 'node:fs';
+import { inspirationLibraryDir } from '@/lib/db';
 import { deleteInspirationIcon, getInspirationIcon } from '@/lib/inspiration-library';
+import { readStoredFile } from '@/lib/storage-read';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -19,19 +20,16 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
     return new Response('no payload', { status: 410 });
   }
 
-  try {
-    const bytes = await fs.promises.readFile(row.storage_path);
-    return new Response(bytes, {
-      status: 200,
-      headers: {
-        'Content-Type': row.mime_type ?? 'application/octet-stream',
-        'Content-Length': String(row.size_bytes ?? bytes.length),
-        'Cache-Control': 'private, max-age=300',
-      },
-    });
-  } catch {
-    return new Response('file missing', { status: 410 });
-  }
+  const bytes = await readStoredFile(row.storage_path, inspirationLibraryDir());
+  if (!bytes) return new Response('file missing', { status: 410 });
+  return new Response(bytes.buffer as ArrayBuffer, {
+    status: 200,
+    headers: {
+      'Content-Type': row.mime_type ?? 'application/octet-stream',
+      'Content-Length': String(row.size_bytes ?? bytes.length),
+      'Cache-Control': 'private, max-age=300',
+    },
+  });
 }
 
 export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
