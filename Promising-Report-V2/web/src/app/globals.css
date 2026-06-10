@@ -67,9 +67,9 @@ body { font-family: 'Gilroy', system-ui, -apple-system, sans-serif; font-weight:
 .canvas .thumb .ph { position: absolute; inset: 0; display: grid; place-items: center; background: repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 8px, transparent 8px 16px), #cfd3da; color: #000a; font-family: 'Gilroy', system-ui, sans-serif; font-size: 11px; letter-spacing: .08em; text-align: center; padding: 8px; text-transform: uppercase; }
 .canvas .desc-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .canvas .desc-tag { align-self: flex-start; background: var(--ink); color: #fff; font-family: 'Archivo'; font-weight: 700; font-size: 15px; letter-spacing: .04em; padding: 6px 14px; border-radius: 7px; }
-.canvas .desc-text { font-size: 13px; line-height: 1.4; color: var(--ink); margin: 0; }
+.canvas .desc-text { font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0; }
 .canvas .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.canvas .pill { font-family: 'Gilroy', system-ui, sans-serif; font-size: 13px; font-weight: 700; color: #fff; padding: 5px 10px; border-radius: 6px; letter-spacing: .02em; }
+.canvas .pill { font-family: 'Gilroy', system-ui, sans-serif; font-size: 18px; font-weight: 700; color: #fff; padding: 5px 10px; border-radius: 6px; letter-spacing: .02em; }
 .canvas .pill.green { background: var(--accent-green); }
 .canvas .pill.orange { background: var(--accent-orange); }
 .canvas .pill.violet { background: var(--accent-violet); }
@@ -91,8 +91,10 @@ body { font-family: 'Gilroy', system-ui, -apple-system, sans-serif; font-weight:
 .canvas .insp .ic img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14px; }
 .canvas .insp .nm { font-size: 16px; font-weight: 700; text-align: left; line-height: 1.2; min-width: 0; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
 
-.canvas .versions { display: flex; flex-direction: column; gap: 6px; padding: 4px 8px 6px; overflow: hidden; }
-.canvas .ver { font-family: 'Gilroy', system-ui, sans-serif; font-size: 13px; line-height: 1.45; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.canvas .versions { display: flex; flex-direction: column; gap: 6px; padding: 4px 8px 6px; overflow: hidden; font-size: 20px; }
+/* Inherit the size from .versions so the "Version row" override (and the
+   auto-shrink-to-fit) applied to the container actually reaches each row. */
+.canvas .ver { font-family: 'Gilroy', system-ui, sans-serif; font-size: inherit; line-height: 1.45; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
 /* Uniform version color — ignore any per-entry color class. */
 .canvas .ver .v,
 .canvas .ver .v.green,
@@ -101,6 +103,17 @@ body { font-family: 'Gilroy', system-ui, -apple-system, sans-serif; font-weight:
 .canvas .ver .v.violet,
 .canvas .ver .v.blue { font-weight: 700; color: var(--accent-orange); }
 .canvas .ver .dot { color: var(--muted); }
+/* "+N versions" badge shown when some entries don't fit at the chosen size. */
+.canvas .versions-more {
+  align-self: flex-end;
+  margin: 4px 8px 2px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--ink);
+  font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 13px;
+  letter-spacing: .02em; white-space: nowrap; flex: none;
+}
 
 /* Category title slide — full-bleed brand color, centered name. */
 .canvas .title-page {
@@ -421,15 +434,15 @@ body { font-family: 'Gilroy', system-ui, -apple-system, sans-serif; font-weight:
 }
 .canvas.premium .premium-g-head-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .canvas.premium .premium-g-title {
-  font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 24px;
+  font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 34px;
   line-height: 1.15; color: #c14a1a;
 }
 .canvas.premium .premium-g-publisher {
-  font-family: 'Gilroy', sans-serif; font-weight: 400; font-size: 18px;
+  font-family: 'Gilroy', sans-serif; font-weight: 400; font-size: 28px;
   line-height: 1.2; color: #6b6b6b;
 }
 .canvas.premium .premium-g-desc {
-  font-family: 'Gilroy', sans-serif; font-weight: 400; font-size: 20px;
+  font-family: 'Gilroy', sans-serif; font-weight: 400; font-size: 25px;
   line-height: 1.4; color: #2a2a2a;
 }
 
@@ -484,7 +497,7 @@ body { font-family: 'Gilroy', system-ui, -apple-system, sans-serif; font-weight:
 .canvas.premium .premium-stat.green { border-color: #2fbf5c; }
 .canvas.premium .premium-stat.orange { border-color: #e86b2a; }
 .canvas.premium .premium-stat-cap {
-  font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 18px;
+  font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 25px;
   color: #fff; padding: 8px 18px;
 }
 .canvas.premium .premium-stat.green .premium-stat-cap { background: #2fbf5c; }
@@ -496,8 +509,8 @@ body { font-family: 'Gilroy', system-ui, -apple-system, sans-serif; font-weight:
   row-gap: 10px;
 }
 .canvas.premium .premium-stat-col { display: flex; flex-direction: column; gap: 4px; }
-.canvas.premium .premium-stat-m { font-family: 'Gilroy', sans-serif; font-size: 18px; color: #6b6b6b; font-weight: 500; }
-.canvas.premium .premium-stat-v { font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 26px; color: #1a1a1a; line-height: 1; }
+.canvas.premium .premium-stat-m { font-family: 'Gilroy', sans-serif; font-size: 23px; color: #6b6b6b; font-weight: 500; }
+.canvas.premium .premium-stat-v { font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 36px; color: #1a1a1a; line-height: 1; }
 .canvas.premium .premium-stat-arrow {
   width: 30px; height: 14px;
   background-repeat: no-repeat; background-position: center;
@@ -538,12 +551,12 @@ body { font-family: 'Gilroy', system-ui, -apple-system, sans-serif; font-weight:
   border: none; border-top: 1px dashed #c4c4c4; margin: 0 0 4px;
 }
 .canvas.premium .premium-growth-tag {
-  font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 24px;
+  font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 28px;
   color: #2fbf5c;
 }
 .canvas.premium .premium-growth p {
   margin: 0;
-  font-family: 'Gilroy', sans-serif; font-weight: 500; font-size: 22px;
+  font-family: 'Gilroy', sans-serif; font-weight: 500; font-size: 25px;
   line-height: 1.35; color: #1a1a1a;
 }
 .canvas.premium .premium-growth-pct {

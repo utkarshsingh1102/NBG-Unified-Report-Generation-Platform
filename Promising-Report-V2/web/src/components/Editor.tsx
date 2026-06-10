@@ -34,6 +34,11 @@ type Props = {
   onBrandChange: (b: Brand) => void;
   onReportChange: (r: Report) => void;
   onActiveSlideOverridesChange: (o: SlideOverrides) => void;
+  /** Apply a font patch across every slide (the "Global" scope). */
+  onGlobalFontChange: (
+    category: 'report' | 'games' | 'premium',
+    patch: Record<string, number | undefined>,
+  ) => void;
   onGameChange: (id: string, patch: Partial<Game>) => void;
   onSetActiveGame: (id: string) => void;
   onGamesChange: (games: Game[]) => void;
@@ -45,11 +50,12 @@ type PremiumFontKey = keyof PremiumFontOverrides;
 
 const GAME_FONT_DEFAULTS: Record<GameFontKey, number> = {
   title: 36,
-  description: 13,
-  pillReleaseDate: 13,
-  pillPublisher: 13,
+  description: 22,
+  pillReleaseDate: 18,
+  pillPublisher: 18,
   inspirationName: 16,
-  versionEntry: 13,
+  versionPanelTitle: 14,
+  versionEntry: 20,
   versionsNote: 14,
 };
 
@@ -59,6 +65,7 @@ const GAME_FONT_LABELS: Record<GameFontKey, string> = {
   pillReleaseDate: 'Release-date pill',
   pillPublisher: 'Publisher pill',
   inspirationName: 'Inspiration name',
+  versionPanelTitle: 'Version History heading',
   versionEntry: 'Version row',
   versionsNote: 'Versions fallback note',
 };
@@ -82,18 +89,18 @@ const REPORT_FONT_LABELS: Record<ReportFontKey, string> = {
 };
 
 const PREMIUM_FONT_DEFAULTS: Record<PremiumFontKey, number> = {
-  gameTitle: 24,
-  gamePublisher: 18,
-  gameDesc: 20,
-  statLabel: 18,
-  statMonth: 18,
-  statValue: 26,
+  gameTitle: 34,
+  gamePublisher: 28,
+  gameDesc: 25,
+  statLabel: 25,
+  statMonth: 23,
+  statValue: 36,
   chartLabel: 18,
-  chartValuePill: 32,
+  chartValuePill: 43,
   chartMonthLabel: 27,
   chartYTick: 24,
-  growthTag: 24,
-  growthNote: 22,
+  growthTag: 28,
+  growthNote: 25,
 };
 
 const PREMIUM_FONT_LABELS: Record<PremiumFontKey, string> = {
@@ -157,6 +164,7 @@ export function Editor({
   onBrandChange,
   onReportChange,
   onActiveSlideOverridesChange,
+  onGlobalFontChange,
   onGameChange,
   onSetActiveGame,
   onGamesChange,
@@ -305,6 +313,7 @@ export function Editor({
           slideIndex={activeSlideIndex}
           overrides={activeSlideOverrides}
           onChange={onActiveSlideOverridesChange}
+          onGlobalChange={onGlobalFontChange}
         />
 
         <Section title="Games">
@@ -450,7 +459,8 @@ function AppendContentModal({
 
   // Check the pasted content against the chosen format first. If it doesn't
   // match, auto-reformat and open a review panel; only parse on confirm.
-  async function handleSubmit() {
+  // `force` = "Reformat anyway": convert even if the content already validates.
+  async function handleSubmit(force = false) {
     const trimmed = content.trim();
     if (!trimmed) {
       setErr('Paste some content first.');
@@ -462,10 +472,11 @@ function AppendContentModal({
       const res = await fetch(withBasePath('/api/format-content'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: trimmed, template }),
+        body: JSON.stringify({ content: trimmed, template, force }),
       });
       const data = await res.json().catch(() => ({}));
       if (data.valid) {
+        // Only when not forcing — content already matches the format.
         await doParse(trimmed);
         return;
       }
@@ -478,8 +489,13 @@ function AppendContentModal({
       }
       setReview({ text: data.converted, reason: data.reason, stillInvalid: !!data.stillInvalid });
     } catch {
-      // Pre-check failed — fall back to parsing the original content.
-      await doParse(trimmed);
+      // Pre-check failed — fall back to parsing the original content, unless
+      // the user explicitly asked to reformat.
+      if (force) {
+        setErr('Reformat failed — could not reach the format service. Try again.');
+      } else {
+        await doParse(trimmed);
+      }
     } finally {
       setBusy(false);
     }
@@ -609,9 +625,20 @@ function AppendContentModal({
             >
               Cancel
             </button>
+            {content.trim() ? (
+              <button
+                type="button"
+                onClick={() => handleSubmit(true)}
+                disabled={busy}
+                className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-sky-500 hover:bg-sky-400 text-neutral-950 disabled:opacity-50"
+                title="Run the auto-formatter on this content even if it already looks valid"
+              >
+                {busy ? 'Working…' : 'Reformat anyway'}
+              </button>
+            ) : null}
             <button
               type="button"
-              onClick={handleSubmit}
+              onClick={() => handleSubmit()}
               disabled={busy}
               className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-md bg-amber-400 hover:bg-amber-300 text-neutral-950 disabled:opacity-50"
             >
@@ -1133,12 +1160,21 @@ function SlideFontSection({
   slideIndex,
   overrides,
   onChange,
+  onGlobalChange,
 }: {
   slide?: SlideData;
   slideIndex: number;
   overrides?: SlideOverrides;
   onChange: (next: SlideOverrides) => void;
+  onGlobalChange: (
+    category: 'report' | 'games' | 'premium',
+    patch: Record<string, number | undefined>,
+  ) => void;
 }) {
+  // Local = edit just this slide (default). Global = push the same size to
+  // the matching element on every slide in the report.
+  const [scope, setScope] = useState<'local' | 'global'>('local');
+
   if (!slide) return null;
   const isTitle = slide.kind === 'title';
   const isMarket = slide.kind === 'market';
@@ -1148,15 +1184,39 @@ function SlideFontSection({
     ? ['categoryMeta', 'categoryTitle', 'brandName']
     : ['reportLabel', 'reportTitle', 'brandName', 'brandTagline'];
 
-  const title = isTitle
-    ? `Slide ${slideIndex + 1} · text sizes (this slide only)`
-    : `Slide ${slideIndex + 1} · text sizes (this slide only)`;
+  const title = `Slide ${slideIndex + 1} · text sizes`;
 
   return (
     <Section title={title}>
-      <p className="text-[10px] text-neutral-600 -mt-2 mb-1">
-        Blank = default. Edits here apply to this slide only.
-      </p>
+      <div className="-mt-2 mb-1 flex flex-col gap-1.5">
+        <div className="flex items-center gap-3">
+          <label className="flex items-center gap-1.5 text-[11px] text-neutral-700 cursor-pointer">
+            <input
+              type="radio"
+              name="font-scope"
+              className="accent-amber-500"
+              checked={scope === 'local'}
+              onChange={() => setScope('local')}
+            />
+            Local <span className="text-neutral-400">· this slide</span>
+          </label>
+          <label className="flex items-center gap-1.5 text-[11px] text-neutral-700 cursor-pointer">
+            <input
+              type="radio"
+              name="font-scope"
+              className="accent-amber-500"
+              checked={scope === 'global'}
+              onChange={() => setScope('global')}
+            />
+            Global <span className="text-neutral-400">· whole report</span>
+          </label>
+        </div>
+        <p className="text-[10px] text-neutral-600">
+          {scope === 'global'
+            ? 'Blank = default. Edits change this element on every slide in the report.'
+            : 'Blank = default. Edits apply to this slide only.'}
+        </p>
+      </div>
       {!isMarket ? (
         <FontOverrideGrid<ReportFontKey>
           keys={reportKeys}
@@ -1164,6 +1224,10 @@ function SlideFontSection({
           defaults={REPORT_FONT_DEFAULTS}
           values={overrides?.report ?? {}}
           onChange={(patch) => {
+            if (scope === 'global') {
+              onGlobalChange('report', patch);
+              return;
+            }
             const mergedReport = cleanNumbers({ ...(overrides?.report ?? {}), ...patch });
             onChange({ ...(overrides ?? {}), report: mergedReport });
           }}
@@ -1182,6 +1246,10 @@ function SlideFontSection({
                 defaults={GAME_FONT_DEFAULTS}
                 values={overrides?.games?.[g.id] ?? {}}
                 onChange={(patch) => {
+                  if (scope === 'global') {
+                    onGlobalChange('games', patch);
+                    return;
+                  }
                   const perGame = cleanNumbers({
                     ...(overrides?.games?.[g.id] ?? {}),
                     ...patch,
@@ -1211,6 +1279,10 @@ function SlideFontSection({
                 defaults={PREMIUM_FONT_DEFAULTS}
                 values={overrides?.premium?.[g.id] ?? {}}
                 onChange={(patch) => {
+                  if (scope === 'global') {
+                    onGlobalChange('premium', patch);
+                    return;
+                  }
                   const perGame = cleanNumbers({
                     ...(overrides?.premium?.[g.id] ?? {}),
                     ...patch,

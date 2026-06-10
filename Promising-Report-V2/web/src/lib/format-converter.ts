@@ -44,28 +44,35 @@ AppMagic Link:
 Update History:
 Version 1.3.3 - Apr 01, 2026: New levels, bug fixes`;
 
-const MARKET_SPEC = `You output an overall market/trend report in this EXACT format.
+const MARKET_SPEC = `You output an overall trend / market report in this EXACT line-based format
+(the format documented in "overall trend report.md").
 
 Rules:
-- Optionally group trends under part headers:  PART N: SECTION NAME
-- Each trend starts with:  Trend N: <Trend Name>
-  followed on the NEXT line by a one-paragraph subtitle describing the trend.
-- Then list games for that trend. Each game block:
-    <Game Title> by <Publisher>
-    <one-paragraph description>
+- Group trends under part headers written as:  PART N: SECTION NAME  (CAPS).
+  Conventional parts: "PART 1: PUZZLE GAME TRENDS" and
+  "PART 2: IDLE/ACTION/STRATEGY GAME TRENDS".
+- Each trend starts with:  Trend N: <Trend Name>   (numbering RESETS inside each PART)
+  followed on the NEXT line by a ONE-SENTENCE headline summarizing the trend's
+  standout numbers (top earners + biggest movers, with concrete figures).
+- Then list the games for that trend. Each game block, each field on its own line:
+    <Game Name> by <Publisher>        <-- REQUIRED header: title, then " by ", then publisher
+    <one-paragraph store-style description>
     <AppMagic or store URL>
     IAPs: <Mon $value> -> <Mon $value> -> ...
     Downloads: <Mon value> -> <Mon value> -> ...
-    Growth Rate: <short note>
+    Growth Rate: <short note citing the window, e.g. "(Apr-May)", and the figure reached>
+- The "<Game Name> by <Publisher>" header is mandatory — never attach the publisher
+  with a dash, parentheses, or colon; always use the word " by ".
 - Metric series use month + value separated by " -> " (e.g. "Feb $732k -> Mar $1.1m").
-  Values may use $, k, m, b suffixes. Omit a metric line if unknown.
+  Revenue values use a leading $ with k/m/b suffixes; downloads are bare numbers with
+  k/m/b. Omit the IAPs or Downloads line entirely if unknown (but never both).
 - Leave a blank line between game blocks.
 
 EXAMPLE:
 PART 1: PUZZLE GAME TRENDS
 
 Trend 1: Arrows and Directions Based Puzzle Games
-Arrow-based directional mechanics sustained exceptional May performance, with several titles crossing seven figures in monthly revenue.
+Arrow-based directional mechanics sustained exceptional May performance, with Hexa Away crossing $2.7M and several titles past 20M monthly downloads.
 
 Hexa Away by GOODROID (CyberAgent)
 An addictive puzzle and brain-training game where you move hexa pieces and clear the board.

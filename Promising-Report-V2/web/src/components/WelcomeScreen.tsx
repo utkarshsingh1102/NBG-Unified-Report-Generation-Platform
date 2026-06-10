@@ -65,7 +65,7 @@ export function WelcomeScreen() {
   // match, ask the server to auto-reformat it and open a review panel so the
   // user can confirm/edit before anything is created. .docx (canonical export)
   // and the empty/seed paths skip straight to doCreate.
-  async function handleCreate() {
+  async function handleCreate(force = false) {
     setError(null);
     if (!template) {
       setError('Pick a template first.');
@@ -73,6 +73,7 @@ export function WelcomeScreen() {
     }
     const content = pastedContent.trim();
     if (docx || !content) {
+      // Nothing to reformat (docx is canonical; empty is empty) — just create.
       void doCreate();
       return;
     }
@@ -82,10 +83,11 @@ export function WelcomeScreen() {
       const res = await fetch(withBasePath('/api/format-content'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content, template }),
+        body: JSON.stringify({ content, template, force }),
       });
       const data = await res.json().catch(() => ({}));
       if (data.valid) {
+        // Only happens when not forcing — content already matches the format.
         void doCreate(content);
         return;
       }
@@ -98,8 +100,13 @@ export function WelcomeScreen() {
       }
       setReview({ text: data.converted, reason: data.reason, stillInvalid: !!data.stillInvalid });
     } catch {
-      // If the pre-check itself fails, don't block creation — use the original.
-      void doCreate(content);
+      // If the pre-check itself fails, don't block creation — use the original
+      // (unless the user explicitly asked to reformat).
+      if (force) {
+        setError('Reformat failed — could not reach the format service. Try again.');
+      } else {
+        void doCreate(content);
+      }
     } finally {
       setChecking(false);
     }
@@ -304,12 +311,23 @@ export function WelcomeScreen() {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  onClick={handleCreate}
+                  onClick={() => handleCreate()}
                   disabled={checking}
                   className="bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-neutral-950 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
                 >
                   {checking ? 'Checking format…' : 'Create'}
                 </button>
+                {!docx && pastedContent.trim() ? (
+                  <button
+                    type="button"
+                    onClick={() => handleCreate(true)}
+                    disabled={checking}
+                    className="bg-sky-500 hover:bg-sky-400 disabled:opacity-60 text-neutral-950 font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-md"
+                    title="Run the auto-formatter on this content even if it already looks valid"
+                  >
+                    Reformat anyway
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => setTemplate(null)}

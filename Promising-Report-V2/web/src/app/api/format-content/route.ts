@@ -23,7 +23,7 @@ function coerceTemplate(raw: unknown): TemplateKind {
  * normal /api/projects or /api/parse-content flow.
  */
 export async function POST(request: NextRequest) {
-  let body: { content?: string; template?: string } = {};
+  let body: { content?: string; template?: string; force?: boolean } = {};
   try {
     body = await request.json();
   } catch {
@@ -35,9 +35,13 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'content is required' }, { status: 400 });
   }
   const template = coerceTemplate(body.template);
+  // `force` = "Reformat anyway": run the LLM conversion even when the content
+  // already passes validation, so the user can clean up an in-format-but-messy
+  // paste on demand.
+  const force = body.force === true;
 
   const check = validateFormat(content, template);
-  if (check.valid) {
+  if (check.valid && !force) {
     return Response.json({ valid: true });
   }
 
@@ -53,7 +57,9 @@ export async function POST(request: NextRequest) {
   return Response.json({
     valid: false,
     converted: result.text,
-    reason: check.reason,
+    // When forced on already-valid content there's no failure reason — say so.
+    reason: check.valid ? 'forced reformat' : check.reason,
     stillInvalid: !recheck.valid,
+    forced: force,
   });
 }

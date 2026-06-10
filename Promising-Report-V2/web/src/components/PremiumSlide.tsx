@@ -327,7 +327,7 @@ function ChartBlock({ series, fonts }: { series: MarketMetricSeries; fonts?: Pre
   const barFill = series.tone === 'green' ? '#2fbf5c' : '#e86b2a';
 
   const yTickFont = typeof f.chartYTick === 'number' && f.chartYTick > 0 ? f.chartYTick : 24;
-  const valueFontSize = typeof f.chartValuePill === 'number' && f.chartValuePill > 0 ? f.chartValuePill : 32;
+  const valueFontSize = typeof f.chartValuePill === 'number' && f.chartValuePill > 0 ? f.chartValuePill : 43;
   const monthFont = typeof f.chartMonthLabel === 'number' && f.chartMonthLabel > 0 ? f.chartMonthLabel : 27;
 
   return (

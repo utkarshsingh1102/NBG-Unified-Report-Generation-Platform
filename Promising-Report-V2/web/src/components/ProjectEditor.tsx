@@ -79,6 +79,52 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
       },
     }));
   }
+  /**
+   * Apply a font-size patch to EVERY slide at once (the "Global" scope).
+   * `report` patches land on every slide's report block; `games`/`premium`
+   * patches land on every game on every matching slide. Keys set to
+   * `undefined` are dropped, so a global reset clears the override everywhere.
+   */
+  function applyGlobalFontOverride(
+    category: 'report' | 'games' | 'premium',
+    patch: Record<string, number | undefined>,
+  ) {
+    const clean = <T extends Record<string, number | undefined>>(obj: T) => {
+      const out: Record<string, number> = {};
+      for (const k in obj) {
+        const v = obj[k];
+        if (typeof v === 'number' && v > 0) out[k] = v;
+      }
+      return out;
+    };
+    setState((s) => {
+      const allSlides = paginateForTemplate(s.template, s.games);
+      const nextOverrides: Record<string, SlideOverrides> = { ...(s.slideOverrides ?? {}) };
+      for (const sl of allSlides) {
+        const key = slideKey(sl);
+        const existing = nextOverrides[key] ?? {};
+        if (category === 'report') {
+          nextOverrides[key] = {
+            ...existing,
+            report: clean({ ...(existing.report ?? {}), ...patch }),
+          };
+        } else if (category === 'games' && sl.kind === 'games') {
+          const games = { ...(existing.games ?? {}) };
+          for (const g of sl.games) {
+            games[g.id] = clean({ ...(games[g.id] ?? {}), ...patch });
+          }
+          nextOverrides[key] = { ...existing, games };
+        } else if (category === 'premium' && sl.kind === 'market') {
+          const premium = { ...(existing.premium ?? {}) };
+          for (const g of sl.games) {
+            premium[g.id] = clean({ ...(premium[g.id] ?? {}), ...patch });
+          }
+          nextOverrides[key] = { ...existing, premium };
+        }
+      }
+      return { ...s, slideOverrides: nextOverrides };
+    });
+  }
   function patchGame(id: string, patch: Partial<Game>) {
     setState((s) => ({
       ...s,
@@ -264,6 +310,7 @@ export function ProjectEditor({ projectId, initialName, initialState }: Props) {
             onBrandChange={setBrand}
             onReportChange={setReport}
             onActiveSlideOverridesChange={setActiveSlideOverrides}
+            onGlobalFontChange={applyGlobalFontOverride}
             onGameChange={patchGame}
             onSetActiveGame={selectGame}
             onGamesChange={(games) => setState((s) => ({ ...s, games }))}

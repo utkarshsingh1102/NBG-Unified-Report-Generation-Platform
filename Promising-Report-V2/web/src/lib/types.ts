@@ -52,7 +52,10 @@ export type GameFontOverrides = {
   pillReleaseDate?: number;
   pillPublisher?: number;
   inspirationName?: number;
+  versionPanelTitle?: number;
+  /** Whole version row — sizes every version entry in the section. */
   versionEntry?: number;
+  /** Empty-state fallback note shown when there are no versions. */
   versionsNote?: number;
 };
 

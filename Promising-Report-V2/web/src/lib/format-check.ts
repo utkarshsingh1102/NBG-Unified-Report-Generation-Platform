@@ -33,13 +33,31 @@ export function validateFormat(content: string, template: TemplateKind): FormatC
     if (!hasAnchor) {
       return { valid: false, reason: 'no Trend/IAPs/Downloads structure found' };
     }
-    let games: unknown[] = [];
+    let games: { publisher?: string; marketMetrics?: unknown }[] = [];
     try {
       games = parseMarketDocxText(text).games;
     } catch {
       return { valid: false, reason: 'market parser could not read the content' };
     }
     if (games.length < 1) return { valid: false, reason: 'no games parsed' };
+
+    // Quality gate (mirrors the promising/failure "most games have a
+    // Publisher" rule). The market parser is intentionally lenient — it treats
+    // almost any line as a game title — so content that has IAPs/Downloads
+    // lines but does NOT use the documented "<Game Name> by <Publisher>"
+    // header (e.g. "Marble Sort - VOODOO") would otherwise slip through as
+    // "valid" and skip the reformat step. The accepted format in
+    // "overall trend report.md" REQUIRES the "by <Publisher>" header, so
+    // require that most games actually parse a publisher from it; otherwise
+    // treat the content as not-yet-formatted so it gets auto-reformatted to
+    // the documented shape first.
+    const withPublisher = games.filter((g) => (g.publisher ?? '').trim()).length;
+    if (withPublisher < Math.ceil(games.length / 2)) {
+      return {
+        valid: false,
+        reason: 'most games are missing the "<Game> by <Publisher>" header',
+      };
+    }
     return { valid: true };
   }
 

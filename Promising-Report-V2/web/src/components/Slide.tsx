@@ -265,7 +265,7 @@ function Card({
 
           <div className="panel grow">
             <div className="panel-title-wrap">
-              <div className="panel-title">Version History</div>
+              <div className="panel-title" style={{ fontSize: px(f.versionPanelTitle ?? 14) }}>Version History</div>
             </div>
             <VersionList
               versions={game.versions}
@@ -301,41 +301,51 @@ function VersionList({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const [fontSize, setFontSize] = useState(13);
+  const badgeRef = useRef<HTMLDivElement>(null);
+  const [fontSize, setFontSize] = useState(20);
   const [visibleCount, setVisibleCount] = useState(versions.length);
+  const [hiddenCount, setHiddenCount] = useState(0);
 
   useLayoutEffect(() => {
-    // Skip sizing when there are no entries to render.
     if (versions.length === 0) return;
-    // When the user pinned an explicit size, honor it and show every row.
-    if (typeof fontOverride === 'number' && fontOverride > 0) {
-      setFontSize(fontOverride);
-      setVisibleCount(versions.length);
-      if (innerRef.current) {
-        innerRef.current.querySelectorAll<HTMLElement>('.ver').forEach((n) => (n.style.display = ''));
-      }
-      return;
-    }
     const container = containerRef.current;
     const inner = innerRef.current;
     if (!container || !inner) return;
-    let size = 13;
-    let count = versions.length;
+
+    const nodes = Array.from(inner.querySelectorAll<HTMLElement>('.ver'));
+    const explicit = typeof fontOverride === 'number' && fontOverride > 0;
+
+    // 1) Pick the font size: the pinned override, or auto-shrink toward fit
+    //    starting from the default version-row size.
+    let size = explicit ? fontOverride : 20;
     inner.style.fontSize = `${size}px`;
-    // Reveal all entries first.
-    const nodes = inner.querySelectorAll<HTMLElement>('.ver');
     nodes.forEach((n) => (n.style.display = ''));
-    while (inner.scrollHeight > container.clientHeight && size > 9) {
-      size -= 0.5;
-      inner.style.fontSize = `${size}px`;
+    if (badgeRef.current) badgeRef.current.style.display = 'none';
+    if (!explicit) {
+      while (inner.scrollHeight > inner.clientHeight && size > 9) {
+        size -= 0.5;
+        inner.style.fontSize = `${size}px`;
+      }
     }
-    while (inner.scrollHeight > container.clientHeight && count > 1) {
-      count -= 1;
-      const last = nodes[count];
-      if (last) last.style.display = 'none';
-    }
+
+    // 2) Hide trailing WHOLE rows that don't fully fit — never show a row that
+    //    would be clipped mid-entry. Whenever any row is hidden, the
+    //    "+N versions" badge is shown; because it's a flex sibling of the list,
+    //    its height is automatically reserved, so the last visible row stays
+    //    fully inside the box.
+    let hidden = 0;
+    const fits = () => {
+      nodes.forEach((n, i) => (n.style.display = i < nodes.length - hidden ? '' : 'none'));
+      if (badgeRef.current) badgeRef.current.style.display = hidden > 0 ? 'inline-flex' : 'none';
+      // Reading clientHeight after toggling the badge accounts for the space it
+      // takes (flex re-layout), so we measure against the room actually left.
+      return inner.scrollHeight <= inner.clientHeight;
+    };
+    while (!fits() && hidden < nodes.length) hidden++;
+
     setFontSize(size);
-    setVisibleCount(count);
+    setVisibleCount(nodes.length - hidden);
+    setHiddenCount(hidden);
   }, [versions, fontOverride]);
 
   if (versions.length === 0) {
@@ -369,8 +379,15 @@ function VersionList({
   }
 
   return (
-    <div ref={containerRef} style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
-      <div ref={innerRef} className="versions" style={{ fontSize }}>
+    <div
+      ref={containerRef}
+      style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+    >
+      <div
+        ref={innerRef}
+        className="versions"
+        style={{ fontSize, flex: '1 1 auto', minHeight: 0, overflow: 'hidden' }}
+      >
         {versions.map((v, i) => (
           <div
             className="ver"
@@ -386,6 +403,13 @@ function VersionList({
             <span className="note">({v.note})</span>
           </div>
         ))}
+      </div>
+      <div
+        ref={badgeRef}
+        className="versions-more"
+        style={{ display: hiddenCount > 0 ? 'inline-flex' : 'none' }}
+      >
+        +{hiddenCount} version{hiddenCount === 1 ? '' : 's'}
       </div>
     </div>
   );
